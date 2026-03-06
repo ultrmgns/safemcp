@@ -8,12 +8,12 @@ import logging
 import sys
 from typing import Any
 
-from mcp_guard.guard import MCPGuard
+from safemcp.guard import MCPGuard
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="mcp-guard",
+        prog="safemcp",
         description="Security layer for MCP tool calls",
     )
     parser.add_argument("--json", action="store_true", help="Output in JSON format")
@@ -203,7 +203,7 @@ def _cmd_stats(guard: MCPGuard, output_json: bool) -> int:
 
 
 def _cmd_proxy(args: Any) -> int:
-    from mcp_guard.proxy import MCPProxy
+    from safemcp.proxy import MCPProxy
 
     # Parse child command — strip leading "--" if present
     child_cmd = args.child_command
@@ -211,7 +211,7 @@ def _cmd_proxy(args: Any) -> int:
         child_cmd = child_cmd[1:]
 
     if not child_cmd:
-        print("Error: no child command specified. Usage: mcp-guard proxy -- <command> [args...]", file=sys.stderr)
+        print("Error: no child command specified. Usage: safemcp proxy -- <command> [args...]", file=sys.stderr)
         return 1
 
     # Load config from file if provided

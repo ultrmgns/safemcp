@@ -1,7 +1,7 @@
 """Tests for the Sanitizer module."""
 
 import pytest
-from mcp_guard.sanitizer import Sanitizer, ValidationResult
+from safemcp.sanitizer import Sanitizer, ValidationResult
 
 
 @pytest.fixture

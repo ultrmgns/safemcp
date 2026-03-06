@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=68.0,<75", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcp-guard"
+name = "safemcp"
 version = "0.1.0"
 description = "Security layer for MCP (Model Context Protocol) tool calls — validates inputs and detects response anomalies"
 readme = "README.md"
-license = "MIT"
+license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
     {name = "MCP Guard Contributors"},
@@ -28,7 +28,7 @@ classifiers = [
 dev = ["pytest>=7.0"]
 
 [project.scripts]
-mcp-guard = "mcp_guard.cli:main"
+safemcp = "safemcp.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

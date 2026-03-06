@@ -9,9 +9,9 @@ import sys
 import time
 from typing import Any
 
-from mcp_guard.guard import MCPGuard
+from safemcp.guard import MCPGuard
 
-logger = logging.getLogger("mcp_guard.proxy")
+logger = logging.getLogger("safemcp.proxy")
 
 
 class MCPProxy:

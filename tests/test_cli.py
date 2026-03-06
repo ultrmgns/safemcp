@@ -6,14 +6,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from mcp_guard.cli import main
+from safemcp.cli import main
 
 
 @pytest.fixture(autouse=True)
 def tmp_baselines(tmp_path, monkeypatch):
     """Use a temp baselines path for all CLI tests."""
     baselines = str(tmp_path / "baselines.json")
-    monkeypatch.setattr("mcp_guard.anomaly.DEFAULT_BASELINES_PATH", baselines)
+    monkeypatch.setattr("safemcp.anomaly.DEFAULT_BASELINES_PATH", baselines)
     return baselines
 
 
@@ -176,8 +176,8 @@ class TestProxyCommand:
         mock_child = MagicMock()
         mock_child.wait.return_value = 0
 
-        with patch("mcp_guard.proxy.MCPProxy._start_child", return_value=mock_child):
-            from mcp_guard.proxy import MCPProxy
+        with patch("safemcp.proxy.MCPProxy._start_child", return_value=mock_child):
+            from safemcp.proxy import MCPProxy
             proxy = MCPProxy(["cat"])
             input_stream = BytesIO(input_data)
             output_stream = BytesIO()
@@ -208,8 +208,8 @@ class TestProxyCommand:
         mock_child.stdout.readline.return_value = json_mod.dumps(child_response).encode("utf-8") + b"\n"
         mock_child.wait.return_value = 0
 
-        with patch("mcp_guard.proxy.MCPProxy._start_child", return_value=mock_child):
-            from mcp_guard.proxy import MCPProxy
+        with patch("safemcp.proxy.MCPProxy._start_child", return_value=mock_child):
+            from safemcp.proxy import MCPProxy
             proxy = MCPProxy(["cat"], guard_config=config)
             input_stream = BytesIO(json_mod.dumps(msg).encode("utf-8") + b"\n")
             output_stream = BytesIO()

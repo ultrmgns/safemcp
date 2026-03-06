@@ -6,8 +6,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from mcp_guard.sanitizer import Sanitizer, ValidationResult
-from mcp_guard.anomaly import AnomalyDetector, AnomalyResult
+from safemcp.sanitizer import Sanitizer, ValidationResult
+from safemcp.anomaly import AnomalyDetector, AnomalyResult
 
 
 @dataclass

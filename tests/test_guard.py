@@ -2,7 +2,7 @@
 
 import tempfile
 import pytest
-from mcp_guard.guard import MCPGuard, GuardResult
+from safemcp.guard import MCPGuard, GuardResult
 
 
 @pytest.fixture

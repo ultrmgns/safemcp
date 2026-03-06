@@ -80,7 +80,7 @@ class ToolBaseline:
         )
 
 
-DEFAULT_BASELINES_PATH = os.path.expanduser("~/.mcp-guard/baselines.json")
+DEFAULT_BASELINES_PATH = os.path.expanduser("~/.safemcp/baselines.json")
 
 # Minimum calls before anomaly detection activates
 MIN_BASELINE_CALLS = 5

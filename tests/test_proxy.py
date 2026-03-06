@@ -6,14 +6,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from mcp_guard.proxy import MCPProxy
+from safemcp.proxy import MCPProxy
 
 
 @pytest.fixture
 def proxy(tmp_path, monkeypatch):
     """Create a proxy with isolated baselines."""
     baselines = str(tmp_path / "baselines.json")
-    monkeypatch.setattr("mcp_guard.anomaly.DEFAULT_BASELINES_PATH", baselines)
+    monkeypatch.setattr("safemcp.anomaly.DEFAULT_BASELINES_PATH", baselines)
     return MCPProxy(["cat"], guard_config={"baselines_path": baselines})
 
 
@@ -149,7 +149,7 @@ class TestAnomalyWarnings:
         msg = make_tools_call("git", {"command": "status"})
         child_response = {"jsonrpc": "2.0", "id": 1, "result": {"output": "ok"}}
 
-        from mcp_guard.anomaly import AnomalyResult
+        from safemcp.anomaly import AnomalyResult
         anomaly = AnomalyResult(score=0.8, warnings=["response_size: unusual"])
 
         with patch.object(proxy, "_forward_to_child", return_value=child_response):

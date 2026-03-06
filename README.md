@@ -1,4 +1,4 @@
-# MCP Guard
+# SafeMCP
 
 Security layer for [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) tool calls. Validates inputs and detects response anomalies before they reach your systems.
 
@@ -11,11 +11,11 @@ MCP servers are the primary tool-calling layer for AI agents (Claude, Cursor, et
 - **SSRF**: Reaching internal services through URL parameters
 - **Data exfiltration**: Anomalous responses leaking unexpected data
 
-No open-source security layer exists for validating MCP calls before execution. **MCP Guard fills that gap.**
+No open-source security layer exists for validating MCP calls before execution. **SafeMCP fills that gap.**
 
 ## Architecture
 
-MCP Guard supports three integration patterns:
+SafeMCP supports three integration patterns:
 
 ```
 Pattern 1: Pre-check API (validate before calling)
@@ -33,7 +33,7 @@ Pattern 2: Wrap API (full lifecycle guard)
 
 Pattern 3: Transparent Proxy (zero code changes)
 
-  AI Agent ←stdio→ mcp-guard proxy ←stdio→ MCP Server
+  AI Agent ←stdio→ safemcp proxy ←stdio→ MCP Server
                      ├── intercepts tools/call
                      ├── blocks unsafe requests
                      ├── forwards safe requests
@@ -45,7 +45,7 @@ The **proxy mode** is the recommended approach for securing existing MCP servers
 ## Install
 
 ```bash
-pip install mcp-guard
+pip install safemcp
 ```
 
 ## Quick Start
@@ -56,13 +56,13 @@ Wrap any MCP server with security checks — zero code changes required:
 
 ```bash
 # Secure a git MCP server
-mcp-guard proxy -- npx @modelcontextprotocol/server-git
+safemcp proxy -- npx @modelcontextprotocol/server-git
 
 # With custom config
-mcp-guard proxy --config guard-config.json -- npx @modelcontextprotocol/server-git
+safemcp proxy --config guard-config.json -- npx @modelcontextprotocol/server-git
 
 # Log blocked/anomalous calls to file
-mcp-guard proxy --log security.log -- python my_mcp_server.py
+safemcp proxy --log security.log -- python my_mcp_server.py
 ```
 
 Use in your MCP client config (e.g. Claude Desktop):
@@ -71,7 +71,7 @@ Use in your MCP client config (e.g. Claude Desktop):
 {
   "mcpServers": {
     "git": {
-      "command": "mcp-guard",
+      "command": "safemcp",
       "args": ["proxy", "--", "npx", "@modelcontextprotocol/server-git"]
     }
   }
@@ -87,7 +87,7 @@ The proxy intercepts `tools/call` requests and:
 ### Python API
 
 ```python
-from mcp_guard import MCPGuard
+from safemcp import MCPGuard
 
 guard = MCPGuard()
 
@@ -114,23 +114,23 @@ print(result.response)  # {"status": "ok"}
 
 ```bash
 # Validate tool parameters
-mcp-guard validate --tool git --params '{"command": "checkout main"}'
+safemcp validate --tool git --params '{"command": "checkout main"}'
 # → SAFE: no issues detected for tool 'git'
 
-mcp-guard validate --tool git --params '{"command": "checkout main; cat /etc/passwd"}'
+safemcp validate --tool git --params '{"command": "checkout main; cat /etc/passwd"}'
 # → BLOCKED: 2 violation(s) detected for tool 'git'
 
 # Analyze a response for anomalies
-mcp-guard analyze --tool git --request '{"command": "status"}' --response '{"output": "clean"}'
+safemcp analyze --tool git --request '{"command": "status"}' --response '{"output": "clean"}'
 
 # Scan a JSONL file of MCP calls
-mcp-guard scan --file calls.jsonl
+safemcp scan --file calls.jsonl
 
 # View baseline statistics
-mcp-guard stats
+safemcp stats
 
 # JSON output
-mcp-guard --json validate --tool git --params '{"command": "status"}'
+safemcp --json validate --tool git --params '{"command": "status"}'
 ```
 
 ## What It Detects
@@ -189,7 +189,7 @@ Config file for proxy mode (`guard-config.json`):
 ## Project Structure
 
 ```
-src/mcp_guard/
+src/safemcp/
 ├── __init__.py     # Public API exports
 ├── sanitizer.py    # Input validation & sanitization
 ├── anomaly.py      # Response anomaly detection
@@ -201,8 +201,8 @@ src/mcp_guard/
 ## Development
 
 ```bash
-git clone https://github.com/your-org/mcp-guard.git
-cd mcp-guard
+git clone https://github.com/ultrmgns/safemcp.git
+cd safemcp
 pip install -e ".[dev]"
 pytest tests/ -v
 ```

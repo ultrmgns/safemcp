@@ -5,7 +5,7 @@ import os
 import tempfile
 
 import pytest
-from mcp_guard.anomaly import AnomalyDetector, AnomalyResult, ToolBaseline
+from safemcp.anomaly import AnomalyDetector, AnomalyResult, ToolBaseline
 
 
 @pytest.fixture
